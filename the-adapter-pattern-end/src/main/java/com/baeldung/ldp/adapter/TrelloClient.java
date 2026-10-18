@@ -9,11 +9,11 @@ public class TrelloClient {
 
     public TrelloClient() {
         cards.add(new TrelloCard("card-1", "Design homepage",
-                "Create wireframes for the new homepage", "To Do"));
+            "Create wireframes for the new homepage", "To Do"));
         cards.add(new TrelloCard("card-2", "Implement login",
-                "Build the authentication module", "In Progress"));
+            "Build the authentication module", "In Progress"));
         cards.add(new TrelloCard("card-3", "Write tests",
-                "Add unit tests for the service layer", "Done"));
+            "Add unit tests for the service layer", "Done"));
     }
 
     public List<TrelloCard> fetchCards() {

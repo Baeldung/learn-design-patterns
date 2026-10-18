@@ -9,7 +9,7 @@ public class Task {
     private final String priority;
 
     public Task(String title, String description, TaskStatus status, String sourceId,
-            String priority) {
+        String priority) {
         this.title = title;
         this.description = description;
         this.status = status;

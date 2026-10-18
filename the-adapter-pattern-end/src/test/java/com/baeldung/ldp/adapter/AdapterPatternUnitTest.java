@@ -42,7 +42,7 @@ class AdapterPatternUnitTest {
     void givenUnrecognizedListName_whenImportTasks_thenDefaultStatus() {
         TrelloClient client = new TrelloClient();
         client.addCard(
-                new TrelloCard("card-99", "Review task", "Needs review", "Review"));
+            new TrelloCard("card-99", "Review task", "Needs review", "Review"));
         TaskImporter importer = new TrelloTaskAdapter(client);
 
         List<Task> tasks = importer.importTasks();
