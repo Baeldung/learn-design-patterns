@@ -1,9 +1,10 @@
 package com.baeldung.ldp.templatemethod;
 
 /**
- * Naive baseline that the lesson's Section 2 critiques. Each task type carries the
- * full validate/persist/notify/audit orchestration, with only the per-type step
- * bodies differing. The end project replaces this with the Template Method design.
+ * Naive baseline that the lesson's Section 2 critiques. Each task type carries
+ * the full validate/persist/notify/audit orchestration, with only the per-type
+ * step bodies differing. The end project replaces this with the Template Method
+ * design.
  */
 public class TaskService {
 

@@ -16,8 +16,8 @@ public class AssignTaskCommand implements Command {
     @Override
     public void execute() {
         this.previousAssignee = repository.findById(taskId)
-                        .map(Task::getAssignee)
-                        .orElse(null);
+            .map(Task::getAssignee)
+            .orElse(null);
         repository.assign(taskId, newAssignee);
     }
 

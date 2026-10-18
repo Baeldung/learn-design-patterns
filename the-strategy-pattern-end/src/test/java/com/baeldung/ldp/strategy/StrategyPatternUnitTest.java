@@ -12,9 +12,9 @@ class StrategyPatternUnitTest {
     @Test
     void givenDeadlineStrategy_whenPrioritize_thenEarliestDueFirst() {
         List<Task> tasks = List.of(
-                        new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
-                        new Task("Fix prod bug", LocalDate.now(), 5, 1),
-                        new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
+            new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
+            new Task("Fix prod bug", LocalDate.now(), 5, 1),
+            new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
         TaskScheduler scheduler = new TaskScheduler(new DeadlineBasedPriority());
         List<Task> prioritized = scheduler.prioritize(tasks);
@@ -27,9 +27,9 @@ class StrategyPatternUnitTest {
     @Test
     void givenImportanceStrategy_whenPrioritize_thenHighestImportanceFirst() {
         List<Task> tasks = List.of(
-                        new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
-                        new Task("Fix prod bug", LocalDate.now(), 5, 1),
-                        new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
+            new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
+            new Task("Fix prod bug", LocalDate.now(), 5, 1),
+            new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
         TaskScheduler scheduler = new TaskScheduler(new ImportanceBasedPriority());
         List<Task> prioritized = scheduler.prioritize(tasks);
@@ -41,9 +41,9 @@ class StrategyPatternUnitTest {
     @Test
     void givenEffortWeightedStrategy_whenPrioritize_thenBlendedOrdering() {
         List<Task> tasks = List.of(
-                        new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
-                        new Task("Fix prod bug", LocalDate.now(), 5, 1),
-                        new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
+            new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
+            new Task("Fix prod bug", LocalDate.now(), 5, 1),
+            new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
         TaskScheduler scheduler = new TaskScheduler(new EffortWeightedPriority());
         List<Task> prioritized = scheduler.prioritize(tasks);
@@ -54,9 +54,9 @@ class StrategyPatternUnitTest {
     @Test
     void givenScheduler_whenStrategyChanged_thenOrderingChanges() {
         List<Task> tasks = List.of(
-                        new Task("Write docs", LocalDate.now().plusDays(5), 5, 2),
-                        new Task("Fix prod bug", LocalDate.now(), 2, 1),
-                        new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
+            new Task("Write docs", LocalDate.now().plusDays(5), 5, 2),
+            new Task("Fix prod bug", LocalDate.now(), 2, 1),
+            new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
         TaskScheduler scheduler = new TaskScheduler(new DeadlineBasedPriority());
         List<Task> byDeadline = scheduler.prioritize(tasks);
@@ -71,9 +71,9 @@ class StrategyPatternUnitTest {
     @Test
     void givenLambdaStrategy_whenPrioritize_thenOrderingByLambda() {
         List<Task> tasks = List.of(
-                        new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
-                        new Task("Fix prod bug", LocalDate.now(), 5, 1),
-                        new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
+            new Task("Write docs", LocalDate.now().plusDays(5), 3, 2),
+            new Task("Fix prod bug", LocalDate.now(), 5, 1),
+            new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
         TaskPriorityStrategy byName = task -> task.getName().length();
         TaskScheduler scheduler = new TaskScheduler(byName);

@@ -1,9 +1,9 @@
 package com.baeldung.ldp.chainofresponsibility;
 
 /**
- * Naive baseline that the lesson's Section 2 critiques. Every approval tier, its
- * limit, and their order are hard-coded into one dispatch method. The end project
- * replaces this with the Chain of Responsibility design.
+ * Naive baseline that the lesson's Section 2 critiques. Every approval tier,
+ * its limit, and their order are hard-coded into one dispatch method. The end
+ * project replaces this with the Chain of Responsibility design.
  */
 public class ApprovalService {
 
