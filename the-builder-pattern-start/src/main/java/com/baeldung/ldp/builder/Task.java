@@ -15,8 +15,8 @@ public class Task {
     private Double estimatedHours;
 
     public Task(Long id, String name, String description, LocalDate dueDate,
-            TaskStatus status, Priority priority, String assignee, String project,
-            Double estimatedHours) {
+        TaskStatus status, Priority priority, String assignee, String project,
+        Double estimatedHours) {
         this.id = id;
         this.name = name;
         this.description = description;

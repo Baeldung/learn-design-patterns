@@ -12,15 +12,15 @@ class BuilderPatternUnitTest {
     @Test
     void givenAllFieldsSet_whenBuild_thenTaskHasAllValues() {
         Task task = new Task.Builder("Design login page")
-                .id(1L)
-                .description("Create wireframes and implement the login UI with OAuth support")
-                .dueDate(LocalDate.of(2050, 6, 1))
-                .status(TaskStatus.IN_PROGRESS)
-                .priority(Priority.HIGH)
-                .assignee("Alice")
-                .project("Website Redesign")
-                .estimatedHours(12.0)
-                .build();
+            .id(1L)
+            .description("Create wireframes and implement the login UI with OAuth support")
+            .dueDate(LocalDate.of(2050, 6, 1))
+            .status(TaskStatus.IN_PROGRESS)
+            .priority(Priority.HIGH)
+            .assignee("Alice")
+            .project("Website Redesign")
+            .estimatedHours(12.0)
+            .build();
 
         assertEquals("Design login page", task.getName());
         assertEquals(1L, task.getId());

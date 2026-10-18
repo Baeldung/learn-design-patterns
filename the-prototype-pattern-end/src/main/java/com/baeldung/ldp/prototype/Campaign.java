@@ -25,8 +25,8 @@ public class Campaign implements Prototype<Campaign> {
         this.name = source.name;
         this.description = source.description;
         this.tasks = source.tasks.stream()
-                .map(Task::copy)
-                .collect(Collectors.toList());
+            .map(Task::copy)
+            .collect(Collectors.toList());
     }
 
     @Override
