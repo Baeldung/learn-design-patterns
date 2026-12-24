@@ -79,4 +79,16 @@ class TemplateMethodPatternUnitTest {
             () -> processor.processTask(new Task(2L, TaskType.EMAIL_NOTIFICATION, Map.of())));
         assertEquals(List.of("validate"), executionOrder);
     }
+
+    @Test
+    void givenReportWithoutRowCount_whenProcessTask_thenAuditMatchesResult() {
+        ReportGenerationTaskProcessor processor = new ReportGenerationTaskProcessor();
+        Task task = new Task(3L, TaskType.REPORT_GENERATION,
+            Map.of("dataset", "sales", "from", "2026-01-01", "to", "2026-03-31"));
+
+        TaskResult result = processor.processTask(task);
+
+        assertEquals("report sales rows=0", result.getSummary());
+        assertEquals("report:" + result.getRecordId() + ":rows=0", processor.getAuditLog().getLast());
+    }
 }

@@ -22,5 +22,7 @@
         <module>the-template-method-pattern-end</module>
         <module>the-chain-of-responsibility-pattern-start</module>
         <module>the-chain-of-responsibility-pattern-end</module>
+        <module>the-state-pattern-start</module>
+        <module>the-state-pattern-end</module>
     </modules>
 </project>

@@ -32,7 +32,7 @@ public class ReportGenerationTaskProcessor extends AbstractTaskProcessor {
     protected void auditTask(Task task, TaskResult result) {
         Map<String, Object> payload = task.getPayload();
         String dataset = (String) payload.get("dataset");
-        Object rowCount = payload.get("rowCount");
+        Object rowCount = payload.getOrDefault("rowCount", 0);
         auditLog.add("report:" + result.getRecordId() + ":dataset=" + dataset);
         auditLog.add("report:" + result.getRecordId() + ":rows=" + rowCount);
     }

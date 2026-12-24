@@ -15,9 +15,7 @@ public class UpdateTaskStatusCommand implements Command {
 
     @Override
     public void execute() {
-        this.previousStatus = repository.findById(taskId)
-            .map(Task::getStatus)
-            .orElseThrow();
+        this.previousStatus = repository.findById(taskId).orElseThrow().getStatus();
         repository.updateStatus(taskId, newStatus);
     }
 

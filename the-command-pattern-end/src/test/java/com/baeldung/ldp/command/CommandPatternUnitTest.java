@@ -38,6 +38,20 @@ class CommandPatternUnitTest {
     }
 
     @Test
+    void givenTaskWithoutStatus_whenUpdateStatusThenUndo_thenStatusRestored() {
+        TaskRepository repository = new TaskRepository();
+        TaskCommandInvoker invoker = new TaskCommandInvoker();
+        Task task = new Task("Write docs");
+
+        invoker.execute(new CreateTaskCommand(repository, task));
+        invoker.execute(new UpdateTaskStatusCommand(repository, task.getId(), TaskStatus.IN_PROGRESS));
+        assertEquals(TaskStatus.IN_PROGRESS, task.getStatus());
+
+        invoker.undo();
+        assertNull(task.getStatus());
+    }
+
+    @Test
     void givenTwoAssignCommands_whenUndoTwice_thenAssigneeWalksBack() {
         TaskRepository repository = new TaskRepository();
         TaskCommandInvoker invoker = new TaskCommandInvoker();
