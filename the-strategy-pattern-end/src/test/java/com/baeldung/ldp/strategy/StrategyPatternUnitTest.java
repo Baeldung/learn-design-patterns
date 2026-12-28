@@ -75,8 +75,8 @@ class StrategyPatternUnitTest {
             new Task("Fix prod bug", LocalDate.now(), 5, 1),
             new Task("Plan sprint", LocalDate.now().plusDays(2), 4, 3));
 
-        TaskPriorityStrategy byName = task -> task.getName().length();
-        TaskScheduler scheduler = new TaskScheduler(byName);
+        TaskPriorityStrategy byNameLength = task -> task.getName().length();
+        TaskScheduler scheduler = new TaskScheduler(byNameLength);
         List<Task> prioritized = scheduler.prioritize(tasks);
 
         assertEquals("Fix prod bug", prioritized.get(0).getName());
